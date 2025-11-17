@@ -17,6 +17,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    buildFeatures {
+        viewBinding = true  // ← AGREGAR ESTO
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -36,6 +40,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":domain"))
+    implementation(project(":data"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
@@ -43,7 +49,10 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     // Glide para carga eficiente de imágenes desde assets o URL
-    implementation("com.github.bumptech.glide:glide:4.15.1")
+    implementation(libs.glide)
+
+    implementation(libs.room.ktx)
+    implementation(libs.room.runtime)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
